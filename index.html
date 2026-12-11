@@ -81,8 +81,7 @@
     .about-photo-wrap{position:sticky;top:5rem;}
     .photo-frame{border-radius:4px;overflow:hidden;position:relative;}
     .photo-frame::after{content:'';position:absolute;inset:0;border:1px solid var(--border);border-radius:4px;pointer-events:none;}
-    .photo-frame img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:grayscale(25%) brightness(0.88);transition:filter var(--ease);}
-    .photo-frame:hover img{filter:grayscale(0%) brightness(1);}
+    .photo-frame img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
     .about-links{display:flex;flex-direction:column;gap:0.55rem;margin-top:1.3rem;}
     .alink{display:flex;align-items:center;gap:0.65rem;font-size:0.8rem;color:var(--muted);transition:color var(--ease);}
     .alink:hover{color:var(--white);}
@@ -278,7 +277,7 @@
         <p class="tab-intro">My research spans quantum optics, computational imaging, compressive sensing, and quantum optomechanics. Click any card to read the full description.</p>
         <div class="cards stagger">
           <div class="card" onclick="toggleCard(this)">
-            <img class="card-img" src="Assets/Images/JDR_superres.JPG" alt="Joint Measurements for Superresolution">
+            <img class="card-img" src="Assets/Images/JDR_superres.png" alt="Joint Measurements for Superresolution">
             <div class="card-body">
               <a class="card-ext" href="https://arxiv.org/pdf/2608.19524#page=10.48" target="_blank" onclick="event.stopPropagation()"><i class="fa fa-arrow-up-right-from-square"></i> arXiv</a>
               <h3 class="card-title">Joint Detection Measurement for Superresolution Imaging</h3>
