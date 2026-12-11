@@ -49,22 +49,21 @@
     .mobile-menu a:hover{color:var(--white);}
     @media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}}
 
-    /* HERO */
-    #home{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5rem clamp(1.5rem,5vw,4rem) 4rem;position:relative;text-align:center;z-index:1;}
-    .hero-content{max-width:760px;}
-    .hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.7rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--blue);margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
+    /* INTRO (hero + about) */
+    #home{min-height:100vh;display:flex;align-items:center;padding:7rem clamp(1.5rem,6vw,5rem) 4.5rem;position:relative;z-index:1;}
+    #home > .max-w{width:100%;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.7rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--blue);margin-bottom:1.1rem;}
     .hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:22px;height:1px;background:var(--blue);opacity:0.5;}
-    .hero-name{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:400;font-style:normal;line-height:1.06;color:var(--white);letter-spacing:0.01em;margin-bottom:1.3rem;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
-    .hero-subtitle{font-size:clamp(0.88rem,1.8vw,1rem);font-weight:300;color:var(--muted);max-width:540px;margin:0 auto 2.4rem;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
-    .hero-ctas{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+    .intro-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:300;color:var(--white);line-height:1.22;}
+    .intro-body .section-rule{margin:1rem 0 1.6rem;}
+    .intro-fade{opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
+    .intro-body{opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+    .hero-ctas{display:flex;gap:0.9rem;flex-wrap:wrap;margin-top:1.6rem;}
     .btn{display:inline-flex;align-items:center;gap:0.45rem;padding:0.6rem 1.4rem;border-radius:4px;font-size:0.78rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;border:none;cursor:pointer;transition:all var(--ease);}
     .btn-primary{background:var(--blue);color:#111;}
     .btn-primary:hover{background:var(--sky);color:#111;transform:translateY(-1px);box-shadow:0 6px 20px rgba(126,184,212,0.25);}
     .btn-secondary{background:transparent;border:1px solid var(--border);color:var(--sky);}
     .btn-secondary:hover{background:var(--blue-glow);border-color:var(--blue);color:var(--white);transform:translateY(-1px);}
-    .hero-scroll{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.45rem;opacity:0;animation:fadeIn 1s 1.3s forwards;}
-    .hero-scroll span{font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);}
-    .scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--muted),transparent);animation:scrollPulse 2s ease-in-out infinite;}
 
     /* SECTIONS */
     section{padding:clamp(4rem,8vw,6.5rem) clamp(1.5rem,6vw,5rem);position:relative;z-index:1;}
@@ -75,10 +74,10 @@
     .section-rule{width:36px;height:1px;background:var(--blue);opacity:0.5;margin-top:1rem;}
 
     /* ABOUT */
-    #about{border-top:1px solid var(--border);}
     .about-grid{display:grid;grid-template-columns:260px 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start;}
     @media(max-width:700px){.about-grid{grid-template-columns:1fr;}}
     .about-photo-wrap{position:sticky;top:5rem;}
+    @media(max-width:700px){#home .about-photo-wrap{display:contents;}#home .photo-frame{order:1;max-width:220px;}#home .intro-body{order:2;}#home .about-links{order:3;margin-top:0;}.hero-eyebrow{letter-spacing:0.14em;font-size:0.64rem;}.hero-eyebrow::before,.hero-eyebrow::after{display:none;}}
     .photo-frame{border-radius:4px;overflow:hidden;position:relative;}
     .photo-frame::after{content:'';position:absolute;inset:0;border:1px solid var(--border);border-radius:4px;pointer-events:none;}
     .photo-frame img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
@@ -87,8 +86,8 @@
     .alink:hover{color:var(--white);}
     .alink i{width:14px;text-align:center;color:var(--blue);font-size:0.8rem;}
     .about-body p{font-size:0.93rem;font-weight:300;color:var(--text);margin-bottom:1.1rem;line-height:1.85;}
-    .about-body a{color:var(--sky);border-bottom:1px solid rgba(168,207,224,0.22);}
-    .about-body a:hover{color:var(--white);border-bottom-color:var(--white);}
+    .about-body p a{color:var(--sky);border-bottom:1px solid rgba(168,207,224,0.22);}
+    .about-body p a:hover{color:var(--white);border-bottom-color:var(--white);}
     .about-body strong{color:var(--sky);font-weight:400;}
     .tags{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1.4rem;}
     .tag{padding:0.28rem 0.65rem;border:1px solid var(--border);border-radius:3px;font-size:0.69rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);background:var(--blue-glow);transition:all var(--ease);}
@@ -183,7 +182,6 @@
     </div>
     <ul class="nav-links">
       <li><a href="#home"><i class="fa fa-house"></i> Home</a></li>
-      <li><a href="#about"><i class="fa fa-user"></i> About</a></li>
       <li><a href="#portfolio"><i class="fa fa-layer-group"></i> Portfolio</a></li>
       <li><a href="#contact"><i class="fa fa-envelope"></i> Contact</a></li>
       <li><a href="Assets/PDFs/Deshler-Nicolas_CV.pdf" target="_blank" class="nav-cta"><i class="fa fa-file-lines"></i> CV</a></li>
@@ -193,7 +191,6 @@
   </nav>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home" onclick="toggleMenu()"><i class="fa fa-house"></i> Home</a>
-    <a href="#about" onclick="toggleMenu()"><i class="fa fa-user"></i> About</a>
     <a href="#portfolio" onclick="toggleMenu()"><i class="fa fa-layer-group"></i> Portfolio</a>
     <a href="#contact" onclick="toggleMenu()"><i class="fa fa-envelope"></i> Contact</a>
     <a href="Assets/PDFs/Deshler-Nicolas_CV.pdf" target="_blank">Curriculum Vitae</a>
@@ -201,26 +198,11 @@
     <a href="Assets/PDFs/GRFP_essays.pdf" target="_blank">NSF GRFP</a>
   </div>
 
-  <!-- HERO -->
+  <!-- INTRO -->
   <section id="home">
-    <div class="hero-content">
-      <div class="hero-eyebrow">PhD Researcher &middot; University of Arizona</div>
-      <h1 class="hero-name">Nico Deshler</h1>
-      <p class="hero-subtitle">Doctoral student in quantum information science, quantum metrology &amp; computational imaging.</p>
-      <div class="hero-ctas">
-        <a href="#portfolio" class="btn btn-primary"><i class="fa fa-flask"></i> View Research</a>
-        <a href="#about" class="btn btn-secondary"><i class="fa fa-user"></i> About Me</a>
-        <a href="Assets/PDFs/Deshler-Nicolas_CV.pdf" target="_blank" class="btn btn-secondary"><i class="fa fa-download"></i> Download CV</a>
-      </div>
-    </div>
-    <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
     <div class="max-w">
       <div class="about-grid">
-        <div class="about-photo-wrap reveal">
+        <div class="about-photo-wrap intro-fade">
           <div class="photo-frame"><img src="Assets/Images/portrait.jpg" alt="Nico Deshler"></div>
           <div class="about-links">
             <a href="mailto:ndeshler@arizona.edu" class="alink"><i class="fa fa-envelope"></i><span>ndeshler@arizona.edu</span></a>
@@ -233,15 +215,17 @@
             <a href="https://drive.google.com/drive/folders/1J2Vwk4acpNIHk_imQYL2BbHVyVMUjgUT?usp=sharing" target="_blank" class="alink"><i class="fa fa-book-open"></i><span>OSC Journal Club Archive</span></a>
           </div>
         </div>
-        <div class="about-body reveal">
-          <div class="section-header">
-            <span class="section-label">About</span>
-            <h2 class="section-title">Hello, I'm Nico.</h2>
-            <div class="section-rule"></div>
-          </div>
+        <div class="about-body intro-body">
+          <div class="hero-eyebrow">PhD Researcher &middot; University of Arizona</div>
+          <h1 class="intro-title">Hi, I'm Nico.</h1>
+          <div class="section-rule"></div>
           <p>I'm a PhD student in the College of Optical Sciences at the University of Arizona, advised by Professor <a href="https://wp.optics.arizona.edu/ashoka/" target="_blank">Amit Ashok</a> (Intelligent Imaging &amp; Sensing Lab) and affiliated with the <a href="https://cqn-erc.arizona.edu/" target="_blank">Center for Quantum Networks</a> directed by Professor Saikat Guha. I completed my undergraduate degrees in Physics and Computer Science at the University of California, Berkeley.</p>
           <p>My research applies <strong>quantum parameter estimation theory</strong> to super-resolution imaging and quantum sensing &mdash; asking what information is fundamentally accessible when light carries the signal. I'm most excited by problems that are visual, geometric, and deeply mathematical.</p>
           <p>Within my graduate college I'm co-president of the OSC Journal Club. Outside of academics I enjoy reading fantasy, making music, rock climbing, and playing soccer.</p>
+          <div class="hero-ctas">
+            <a href="#portfolio" class="btn btn-primary"><i class="fa fa-flask"></i> View Research</a>
+            <a href="Assets/PDFs/Deshler-Nicolas_CV.pdf" target="_blank" class="btn btn-secondary"><i class="fa fa-download"></i> Download CV</a>
+          </div>
           <div class="tags">
             <span class="tag">Quantum Information</span>
             <span class="tag">Quantum Metrology</span>
@@ -288,7 +272,7 @@
           <div class="card" onclick="toggleCard(this)">
             <img class="card-img" src="Assets/Images/NV_Magnetometry.JPG" alt="Superresolution Quantum Sensing">
             <div class="card-body">
-              <a class="card-ext" href="http://arxiv.org/abs/2508.13438" target="_blank" onclick="event.stopPropagation()"><i class="fa fa-arrow-up-right-from-square"></i> arXiv</a>
+              <a class="card-ext" href="https://opg.optica.org/opticaq/fulltext.cfm?uri=opticaq-4-4-406" target="_blank" onclick="event.stopPropagation()"><i class="fa fa-arrow-up-right-from-square"></i> Optica Quantum</a>
               <h3 class="card-title">Superresolution Quantum Sensing</h3>
               <div class="card-toggle-row"><span class="toggle-label">Read more</span><div class="toggle-icon"><i class="fa fa-plus"></i></div></div>
               <div class="card-desc"><div class="card-desc-inner">We employ optical spatial mode demultiplexing (SPADE) to enhance localization and brightness estimation of sub-diffraction NV center ensembles. Our two-stage protocol projects the incoming field onto PSF-adapted and YKL spatial modes, improving emitter localization accuracy by 6x and brightness estimation by 2x compared to conventional focal-plane measurements.</div></div>
